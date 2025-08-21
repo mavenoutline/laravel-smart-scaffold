@@ -1,0 +1,42 @@
+<?php
+
+namespace {{namespace}};
+
+use {{namespace}}\Controller as BaseController;
+use {{namespace}}\..\Requests\Store{{model}}Request;
+use {{namespace}}\..\Requests\Update{{model}}Request;
+use {{namespace}}\..\Resources\{{model}}Resource;
+use {{namespace}}\..\..\Models\{{model}};
+use Illuminate\Http\Request;
+
+class {{model}}Controller extends BaseController
+{
+    public function index(Request $request)
+    {
+        $q = {{model}}::query();
+        return {{model}}Resource::collection($q->latest()->paginate());
+    }
+
+    public function store(Store{{model}}Request $request)
+    {
+        $item = {{model}}::create($request->validated());
+        return new {{model}}Resource($item);
+    }
+
+    public function show({{model}} ${{var}})
+    {
+        return new {{model}}Resource(${{var}});
+    }
+
+    public function update(Update{{model}}Request $request, {{model}} ${{var}})
+    {
+        ${{var}}->update($request->validated());
+        return new {{model}}Resource(${{var}});
+    }
+
+    public function destroy({{model}} ${{var}})
+    {
+        ${{var}}->delete();
+        return response()->noContent();
+    }
+}

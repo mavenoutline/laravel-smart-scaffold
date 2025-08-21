@@ -1,0 +1,1 @@
+Route::resource('{{route}}', {{model}}Controller::class);

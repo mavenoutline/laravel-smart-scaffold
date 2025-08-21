@@ -1,0 +1,26 @@
+import React from "react";
+import { Head, useForm } from "@inertiajs/react";
+
+type Props = { item?: any };
+export default function {{model}}Form({ item }: Props) {
+  const { data, setData, post, put, processing, errors } = useForm(item || {});
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    item ? put(route('{{route}}.update', item.id)) : post(route('{{route}}.store'));
+  }
+  return (
+    <div className="p-4">
+      <Head title="{{model}} Form" />
+      <form onSubmit={submit} className="grid gap-4 max-w-2xl">
+        {Object.keys(data).map((field)=> (
+          <label key={field} className="grid gap-1">
+            <span className="text-sm font-medium">{field}</span>
+            <input className="border rounded px-3 py-2" value={(data as any)[field] || ''} onChange={e=> setData(field, (e.target as HTMLInputElement).value)} />
+            {errors[field] && <span className="text-red-600 text-xs">{String((errors as any)[field])}</span>}
+          </label>
+        ))}
+        <button disabled={processing} className="px-4 py-2 border rounded">Save</button>
+      </form>
+    </div>
+  );
+}

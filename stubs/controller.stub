@@ -1,0 +1,51 @@
+<?php
+
+namespace {{namespace}};
+
+use {{namespace}}\Controller as BaseController;
+use {{namespace}}\..\Requests\Store{{model}}Request;
+use {{namespace}}\..\Requests\Update{{model}}Request;
+use {{namespace}}\..\Resources\{{model}}Resource;
+use {{namespace}}\..\..\Models\{{model}};
+use Illuminate\Http\Request;
+
+class {{model}}Controller extends BaseController
+{
+    public function index()
+    {
+        return view('{{view_prefix}}.index', ['items' => {{model}}::query()->latest()->paginate()]);
+    }
+
+    public function create()
+    {
+        return view('{{view_prefix}}.form');
+    }
+
+    public function store(Store{{model}}Request $request)
+    {
+        $item = {{model}}::create($request->validated());
+        return redirect()->route('{{route_name}}.index')->with('success', '{{model}} created');
+    }
+
+    public function show({{model}} ${{var}})
+    {
+        return view('{{view_prefix}}.show', compact('{{var}}'));
+    }
+
+    public function edit({{model}} ${{var}})
+    {
+        return view('{{view_prefix}}.form', compact('{{var}}'));
+    }
+
+    public function update(Update{{model}}Request $request, {{model}} ${{var}})
+    {
+        ${{var}}->update($request->validated());
+        return redirect()->route('{{route_name}}.index')->with('success', '{{model}} updated');
+    }
+
+    public function destroy({{model}} ${{var}})
+    {
+        ${{var}}->delete();
+        return back()->with('success', '{{model}} deleted');
+    }
+}

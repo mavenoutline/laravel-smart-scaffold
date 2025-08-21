@@ -1,0 +1,53 @@
+<?php
+
+namespace {{namespace}};
+
+use {{namespace}}\Controller as BaseController;
+use {{namespace}}\..\Requests\Store{{model}}Request;
+use {{namespace}}\..\Requests\Update{{model}}Request;
+use {{namespace}}\..\Resources\{{model}}Resource;
+use {{namespace}}\..\..\Models\{{model}};
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+
+class {{model}}Controller extends BaseController
+{
+    public function index()
+    {
+        $items = {{model}}Resource::collection({{model}}::query()->latest()->paginate());
+        return Inertia::render('{{model}}/Index', ['items' => $items]);
+    }
+
+    public function create()
+    {
+        return Inertia::render('{{model}}/Form');
+    }
+
+    public function store(Store{{model}}Request $request)
+    {
+        $item = {{model}}::create($request->validated());
+        return redirect()->route('{{route_name}}.index')->with('success', '{{model}} created');
+    }
+
+    public function show({{model}} ${{var}})
+    {
+        return Inertia::render('{{model}}/Show', ['item' => new {{model}}Resource(${{var}})]);
+    }
+
+    public function edit({{model}} ${{var}})
+    {
+        return Inertia::render('{{model}}/Form', ['item' => new {{model}}Resource(${{var}})]);
+    }
+
+    public function update(Update{{model}}Request $request, {{model}} ${{var}})
+    {
+        ${{var}}->update($request->validated());
+        return redirect()->route('{{route_name}}.index')->with('success', '{{model}} updated');
+    }
+
+    public function destroy({{model}} ${{var}})
+    {
+        ${{var}}->delete();
+        return back()->with('success', '{{model}} deleted');
+    }
+}

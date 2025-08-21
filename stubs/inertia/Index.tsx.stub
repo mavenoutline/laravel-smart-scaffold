@@ -1,0 +1,39 @@
+import React from "react";
+import { Head, Link, usePage } from "@inertiajs/react";
+
+export default function {{model}}Index() {
+  const { items }: any = usePage().props;
+  return (
+    <div className="p-4">
+      <Head title="{{model}}" />
+      <div className="flex items-center justify-between mb-4">
+        <h1 className="text-2xl font-semibold">{{model}}</h1>
+        <Link href={route('{{route}}.create')} className="px-3 py-2 rounded border">Create</Link>
+      </div>
+      <div className="overflow-auto border rounded-xl">
+        <table className="min-w-full text-sm">
+          <thead>
+            <tr>
+              {items?.data?.length>0 && Object.keys(items.data[0]).map((c:string)=> (
+                <th key={c} className="px-3 py-2 text-left font-medium">{c}</th>
+              ))}
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {items?.data?.map((row:any)=> (
+              <tr key={row.id} className="border-t">
+                {Object.entries(row).map(([k,v]:any)=> (
+                  <td key={k} className="px-3 py-2 truncate max-w-[24ch]">{String(v)}</td>
+                ))}
+                <td className="px-3 py-2 text-right">
+                  <Link className="px-2 py-1 border rounded" href={route('{{route}}.edit', row.id)}>Edit</Link>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

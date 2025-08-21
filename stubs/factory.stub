@@ -1,0 +1,16 @@
+<?php
+
+namespace Database\Factories;
+
+use {{modelNs}};
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class {{model}}Factory extends Factory
+{
+    protected $model = {{modelNs}}::class;
+
+    public function definition(): array
+    {
+        return {{attributes}};
+    }
+}

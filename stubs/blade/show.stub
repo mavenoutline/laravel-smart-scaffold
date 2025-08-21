@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('content')
+<div class="container">
+  <h1>{{class_basename(${{var}})}} #{{ ${{var}}}->id }}</h1>
+  <pre class="p-3 bg-light border rounded">@json(${{var}}->toArray(), JSON_PRETTY_PRINT)</pre>
+  <a href="{{ route('{{route}}.index') }}" class="btn btn-secondary mt-3">Back</a>
+</div>
+@endsection
